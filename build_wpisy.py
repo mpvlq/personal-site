@@ -150,6 +150,9 @@ def run_tests() -> None:
         },
     ]
 
+    assert slugify("Tarta z czekoladą i solą") == "tarta-z-czekolada-i-sola"
+    assert slugify("Toledo: co zobaczyć w mieście trzech kultur") == "toledo-co-zobaczyc-w-miescie-trzech-kultur"
+    assert slugify("Łódź") == "lodz"
     assert render_card(posts[0]) == render_card_expected_0
     assert render_card(posts[1]) == render_card_expected_1
     assert render_card(posts[2]) == render_card_expected_2
