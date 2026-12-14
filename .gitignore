@@ -1,0 +1,6 @@
+.venv/
+venv/
+.idea/
+__pycache__/
+wpisy_generated.html
+brudnopis.py
