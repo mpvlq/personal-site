@@ -101,18 +101,18 @@ def build_page(posts: list[dict]) -> str:
     stats = " · ".join(f"{category}: {amount}" for category, amount in count.items())
 
     return f"""<!DOCTYPE html>
-    <html lang="pl">
-    <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Wpisy</title>
-    </head>
-    <body>
-    <h1>Wpisy</h1>
-    {cards_joined}
-    <p>{stats}</p>
-    </body>
-    </html>"""
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wpisy</title>
+</head>
+<body>
+<h1>Wpisy</h1>
+{cards_joined}
+<p>{stats}</p>
+</body>
+</html>"""
 
 
 def run_tests() -> None:
