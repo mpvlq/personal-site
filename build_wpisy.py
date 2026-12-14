@@ -45,6 +45,7 @@ posts = [
 ]
 
 
+"""Return a dict mapping each category to its number of posts."""
 def slugify(title: str) -> str:
     slug = ""
 
@@ -85,6 +86,7 @@ def filter_posts(posts: list[dict], category: str | None = None) -> list[dict]:
     return [post for post in posts if category is None or post["category"] == category]
 
 
+"""Return a dict counting each category items."""
 def count_by_category(posts: list[dict]) -> dict[str, int]:
     categories_count = {}
     for post in posts:
