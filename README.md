@@ -34,6 +34,7 @@ wpisy-miasta.html - articles with "miasta" category\
 - Python basics: dicts, comprehensions, functions, type hints
 - testing with assert
 - Git: small commits, branches, merging
+- debugging
 - overall programming workflow
 
 ## Roadmap
