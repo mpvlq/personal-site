@@ -1,7 +1,7 @@
 # Personal Site
 
 This site is meant to be my own webpage containing my thoughts on "wonders", which I come across.
-At the same time is also a project combining all of the aspects that I want to strengthen in my Python skills. So welcome in the product, or by-product of my Python learning trip.
+At the same time it is also a project combining all of the aspects that I want to strengthen in my Python skills. So welcome to the product, or by-product of my Python learning trip.
 
 ## Features
 
@@ -34,7 +34,7 @@ wpisy-miasta.html - articles with "miasta" category\
 - Python basics: dicts, comprehensions, functions, type hints
 - testing with assert
 - Git: small commits, branches, merging
-- overall progamming workflow
+- overall programming workflow
 
 ## Roadmap
 
