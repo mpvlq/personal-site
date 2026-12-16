@@ -5,4 +5,4 @@ __pycache__/
 wpisy_generated.html
 wpisy-*.html
 brudnopis.py
-.gitignore
+*.bak
