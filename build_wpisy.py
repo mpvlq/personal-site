@@ -95,7 +95,7 @@ def count_by_category(posts: list[dict]) -> dict[str, int]:
     return categories_count
 
 
-def build_page(posts: list[dict]) -> str:
+def build_page(posts: list[dict], categories: list, heading: str) -> str:
     cards_joined = "\n".join(render_card(post) for post in posts)
     count = count_by_category(posts)
     stats = " · ".join(f"{category}: {amount}" for category, amount in count.items())
@@ -105,11 +105,11 @@ def build_page(posts: list[dict]) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wpisy</title>
+<title>{heading}</title>
 </head>
 <body>
 {build_nav(categories)}
-<h1>Wpisy</h1>
+<h1>{heading}</h1>
 {cards_joined}
 <p>{stats}</p>
 </body>
@@ -117,13 +117,11 @@ def build_page(posts: list[dict]) -> str:
 
 
 def build_nav(categories: list[str]) -> str:
-    category_links = "\n".join(f"<a href='wpisy-{category.lower()}.html'>{category}</a>" for category in categories)
+    category_links = "\n".join(f"<a href='wpisy-{category}.html'>{category.capitalize()}</a>" for category in categories)
     return f"""<nav>
-<a href="wpisy_generated.html">Wszystkie</a>
-{category_links}    
+<a href='wpisy_generated.html'>Wszystkie</a>
+{category_links}
 </nav>"""
-
-print(build_nav(categories))
 
 
 def run_tests() -> None:
@@ -138,7 +136,8 @@ def run_tests() -> None:
 
     count_by_category_expected_0 = {"kawa": 2, "kuchnia": 1, "miasta": 1}
 
-    build_nav_expected_0 = ""
+    build_nav_expected_0 = "href=\'wpisy-kawa.html\'"
+    build_nav_expected_1 = "<a href=\'wpisy_generated.html\'>Wszystkie</a>"
 
     test_posts = [
         {
@@ -179,11 +178,19 @@ def run_tests() -> None:
     assert filter_posts(posts) is not posts
     assert count_by_category(posts) == count_by_category_expected_0
     assert count_by_category([]) == {}
-    assert build_page(posts).startswith("<!DOCTYPE html>")
-    assert all(html.escape(p["title"]) in build_page(posts) for p in posts)
+    assert build_page(posts, list(count_by_category(posts)), "Wpisy").startswith("<!DOCTYPE html>")
+    assert all(html.escape(p["title"]) in build_page(posts, list(count_by_category(posts)), "Wpisy") for p in posts)
+    assert build_nav_expected_0 in build_nav(list(count_by_category(posts)))
+    assert build_nav_expected_1 in build_nav([])
 
 
 if __name__ == "__main__":
     run_tests()
+    all_categories = list(count_by_category(posts))
     with open("wpisy_generated.html", "w", encoding="utf-8") as f:
-        f.write(build_page(posts))
+        f.write(build_page(posts, list(count_by_category(posts)), "Wpisy"))
+
+    for category in all_categories:
+        category_posts = filter_posts(posts, category)
+        with open(f"wpisy-{category}.html", "w", encoding="utf-8") as f:
+            f.write(build_page(category_posts, all_categories, heading=category.capitalize()))
