@@ -110,11 +110,22 @@ def build_page(posts: list[dict]) -> str:
 <title>Wpisy</title>
 </head>
 <body>
+{build_nav(categories)}
 <h1>Wpisy</h1>
 {cards_joined}
 <p>{stats}</p>
 </body>
 </html>"""
+
+
+def build_nav(categories: list[str]) -> str:
+    category_links = "\n".join(f"<a href='wpisy-{category.lower()}.html'>{category}</a>" for category in categories)
+    return f"""<nav>
+<a href="wpisy_generated.html">Wszystkie</a>
+{category_links}    
+</nav>"""
+
+print(build_nav(categories))
 
 
 def run_tests() -> None:
@@ -128,6 +139,8 @@ def run_tests() -> None:
     filter_posts_expected_2 = []
 
     count_by_category_expected_0 = {"kawa": 2, "kuchnia": 1, "miasta": 1}
+
+    build_nav_expected_0 = ""
 
     test_posts = [
         {
