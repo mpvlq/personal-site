@@ -119,7 +119,7 @@ def build_page(posts: list[dict], categories: list, heading: str) -> str:
 def build_nav(categories: list[str]) -> str:
     category_links = "\n".join(f"<a href='wpisy-{category}.html'>{category.capitalize()}</a>" for category in categories)
     return f"""<nav>
-<a href='wpisy_generated.html'>Wszystkie</a>
+<a href='wpisy_generated.html'>ALL</a>
 {category_links}
 </nav>"""
 
