@@ -44,11 +44,9 @@ posts = [
     },
 ]
 
-categories = ["Kawa", "Kuchnia", "Miasta"]
-
 
 def slugify(title: str) -> str:
-    """Return a dict mapping each category to its number of posts."""
+    """Return a slug made from the title."""
     slug = ""
 
     for char in title.lower():
